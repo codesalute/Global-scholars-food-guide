@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Explore • Community Food Guide</title>
+
+<!-- Leaflet Map -->
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<style>
+/* ===== RESET ===== */
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+  font-family:Inter,system-ui,sans-serif;
+  background:#050812;
+  color:#f8fafc;
+  overflow-x:hidden;
+}
+
+/* ===== BACKGROUND GLOW ===== */
+.blob{
+  position:fixed;
+  width:420px;height:420px;
+  filter:blur(140px);
+  opacity:.45;
+  z-index:-1;
+}
+.blob.green{background:#22c55e;top:-120px;left:-120px}
+.blob.blue{background:#3b82f6;bottom:-120px;right:-120px}
+
+/* ===== GLASS ===== */
+.glass{
+  background:linear-gradient(
+    180deg,
+    rgba(255,255,255,.12),
+    rgba(255,255,255,.05)
+  );
+  backdrop-filter:blur(20px);
+  border:1px solid rgba(255,255,255,.18);
+  border-radius:24px;
+  box-shadow:0 40px 80px rgba(0,0,0,.7);
+}
+
+/* ===== LAYOUT ===== */
+header{
+  max-width:1100px;
+  margin:60px auto 40px;
+  padding:36px;
+  text-align:center;
+}
+header h1{
+  font-size:3.2rem;
+  font-weight:800;
+}
+header p{
+  margin-top:10px;
+  opacity:.7;
+}
+
+main{
+  max-width:1100px;
+  margin:0 auto;
+  padding:0 24px 80px;
+}
+section{margin-top:70px}
+
+/* ===== MAP ===== */
+#map{
+  height:420px;
+  border-radius:20px;
+}
+
+/* ===== CARDS ===== */
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+  gap:28px;
+}
+.card{
+  padding:24px;
+  transition:.35s;
+}
+.card:hover{
+  transform:translateY(-12px) scale(1.04);
+  box-shadow:0 0 50px #22c55e55;
+}
+.card h3{margin-bottom:6px}
+.card p{opacity:.75}
+
+/* ===== FORM ===== */
+.form-wrap{
+  width:100%;
+  height:80vh;
+  overflow:auto;
+  -webkit-overflow-scrolling:touch;
+}
+
+.form-wrap iframe{
+  width:100%;
+  height:100%;
+  border:none;
+  border-radius:18px;
+}
+
+
+/* ===== FOOTER ===== */
+footer{
+  margin-top:80px;
+  text-align:center;
+  opacity:.6;
+}
+
+@media(max-width:600px){
+  header h1{font-size:2.4rem}
+  #map{height:320px}
+}
+
+@media (max-width: 768px){
+  .form-wrap{
+    height:90vh;
+  }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="blob green"></div>
+<div class="blob blue"></div>
+
+<header class="glass">
+  <h1>🌍 Explore Nanded City</h1>
+  <p>Community-powered food discovery</p>
+</header>
+
+<main>
+
+<!-- MAP -->
+<section class="glass" style="padding:28px">
+  <h2 style="font-size:2rem;margin-bottom:16px">🗺️ Food Map</h2>
+  <div id="map"></div>
+</section>
+
+<!-- PLACES -->
+<section>
+  <h2 style="font-size:2rem;margin-bottom:24px">🔥 Popular Spots</h2>
+  <div class="grid">
+
+    <div class="glass card">
+      <h3>D-Mart</h3>
+      <p>Groceries & affordable essentials</p>
+    </div>
+
+    <div class="glass card">
+      <h3>Shreeram Upahargruha</h3>
+      <p>Sandwiches & snacks</p>
+    </div>
+
+    <div class="glass card">
+      <h3>Nadbramha Idli</h3>
+      <p>South Indian breakfast</p>
+    </div>
+
+    <div class="glass card">
+      <h3>JM Housefull Paratha</h3>
+      <p>Stuffed parathas</p>
+    </div>
+
+    <div class="glass card">
+      <h3>Atulya Pure Veg</h3>
+      <p>Pure veg meals</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- CONTACT (EMBEDDED FORM) -->
+<section class="glass" style="padding:32px">
+  <h2 style="font-size:2rem;margin-bottom:10px">📮 Contact Community Guide</h2>
+  <p style="opacity:.7;margin-bottom:20px">
+    Suggest places, give feedback, or report issues — submit directly below.
+  </p>
+
+  <div class="form-wrap">
+    <iframe
+      src="https://docs.google.com/forms/d/e/1FAIpQLScFJi0CtKIAuqrGm3B0i0nW8gk6y6DhyA8PfO6t82CkTIFX-Q/viewform?embedded=true%22%20width=%22640%22%20height=%22645%22%20frameborder=%220%22%20marginheight=%220%22%20marginwidth=%220">
+    </iframe>
+  </div>
+
+  <p style="text-align:center;margin-top:14px;opacity:.6">
+  Having trouble on mobile?
+  <a href="https://docs.google.com/forms/d/e/1FAIpQLScFJi0CtKIAuqrGm3B0i0nW8gk6y6DhyA8PfO6t82CkTIFX-Q/viewform?usp=dialog"
+     target="_blank"
+     style="color:#22c55e;font-weight:600">
+    Open form in full screen
+  </a>
+</p>
+
+</section>
+
+<footer>
+  Built for the Community • Nanded City
+</footer>
+
+</main>
+
+<script>
+const map = L.map('map').setView([18.457,73.802],15);
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png').addTo(map);
+
+L.marker([18.457,73.802]).addTo(map).bindPopup("D-Mart");
+L.marker([18.458,73.803]).addTo(map).bindPopup("Shreeram Upahargruha");
+L.marker([18.455,73.804]).addTo(map).bindPopup("Nadbramha Idli");
+L.marker([18.454,73.803]).addTo(map).bindPopup("JM Housefull Paratha");
+L.marker([18.456,73.800]).addTo(map).bindPopup("Atulya Pure Veg");
+</script>
+
+</body>
+</html>
